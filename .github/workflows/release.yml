@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   build-linux:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
 
@@ -29,7 +29,8 @@ jobs:
           PC_FILE=$(find /usr -name webkit2gtk-4.1.pc 2>/dev/null | head -n 1)
           mkdir -p /tmp/ytdlp-pc
           ln -sf "$PC_FILE" /tmp/ytdlp-pc/webkit2gtk-4.0.pc
-          PKG_CONFIG_PATH=/tmp/ytdlp-pc go build -o yt-dlp-g .
+          GOAMD64=v1 CGO_CFLAGS="-march=x86-64" CGO_CXXFLAGS="-march=x86-64" PKG_CONFIG_PATH=/tmp/ytdlp-pc go build -o yt-dlp-g .
+          readelf -n yt-dlp-g || true
           zip -9 yt-dlp-g-linux-x86_64.zip yt-dlp-g
 
       - uses: actions/upload-artifact@v4
@@ -50,6 +51,9 @@ jobs:
         shell: pwsh
         run: |
           $env:CGO_ENABLED = "1"
+          $env:GOAMD64 = "v1"
+          $env:CGO_CFLAGS = "-march=x86-64"
+          $env:CGO_CXXFLAGS = "-march=x86-64"
           go build -ldflags="-H windowsgui" -o yt-dlp-g.exe .
           Compress-Archive -Path yt-dlp-g.exe -DestinationPath yt-dlp-g-windows-x86_64.zip
 
