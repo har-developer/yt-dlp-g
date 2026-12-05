@@ -1,27 +1,70 @@
+[English](./README_en.md) | 日本語
+
 # yt-dlp:G
 
-Simple local desktop GUI for `yt-dlp`.
+WindowsとLinuxの両方で利用が可能です。
 
-## Features
-- Audio download (`m4a`, `mp3`)
-- Real-time progress bar
-- Built-in `yt-dlp` updater (`stable` / `nightly`, auto-check every 24h)
-- Built-in setup installer when `yt-dlp` or `ffmpeg` is missing
+## インストール方法
 
-## Requirements (Linux)
-- `webkit2gtk-4.1`
-- `gtk3`
-- `tar` (for extracting `ffmpeg` during initial setup)
+1.このページの右側にある**Releases**を開きます。
 
-Arch Linux:
+2.使用したいバージョンのzipファイルをダウンロードして、解凍（展開）してください。
+
+## 起動方法
+
+### Windowsの場合
+
+1.解凍したフォルダを開きます。
+
+2.'yt-dlp-g.exe'ファイルをダブルクリックしてアプリを起動してください。
+
+(Windowsの保護機能が起動する可能性がございます。その場合の起動方法につきましては**ヘルプ**をご確認ください)
+
+### Linuxの場合
+
+1.ターミナルを起動し、解凍したフォルダに移動します。
+
+（フォルダへの移動方法がわからない場合は**ヘルプ**をご確認ください）
+
+2.以下のコマンドを順に実行して、アプリを起動してください。
+
+    chmod +x yt-dlp-g
+
+    ./yt-dlp-g
+
+（起動時にエラーが出る場合は**ヘルプ**をご確認ください）
+
+### 初回セットアップについて
+
+初回起動時に必要なツール（yt-dlp / ffmpeg）が見つからない場合は、セットアップ画面が表示されます。
+**Install** ボタンを押すと自動でダウンロードと配置が行われ、完了後にアプリ画面へ切り替わります。
+
+## ヘルプ
+
+"Linuxでのフォルダへの移動方法がわからない場合"
+
+1.解凍したフォルダを'yt-dlp-g'という名前にして、'home'（ホームディレクトリ）へ移動させてください。
+
+2.ターミナルに以下のコマンドを入力すると、フォルダへ移動することができます。
+
+    cd ~/yt-dlp-g
+
+"Linuxで起動できない場合（必要なパッケージについて）"
+
+環境によっては以下のパッケージが必要になります。
+
+  Arch Linux:
 
     sudo pacman -S --needed webkit2gtk-4.1 gtk3 tar
 
-Ubuntu / Debian:
+  Ubuntu / Debian:
 
     sudo apt install libwebkit2gtk-4.1-0 libgtk-3-0 tar
 
-## Usage
-1. Download the zip from [Releases](../../releases).
-2. Extract and run `yt-dlp-g` (or `yt-dlp-g.exe` on Windows).
-3. If `yt-dlp` or `ffmpeg` is missing, click **Install** on the Setup screen.
+"Windowsの保護機能が起動する場合"
+
+1.詳細情報をクリックします。
+
+2.実行をクリックしてください。
+
+##### 最新バージョンの確認につきましては、このページのReleasesから確認することができます。
