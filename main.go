@@ -23,8 +23,8 @@ import (
 	webview "github.com/webview/webview_go"
 )
 
-//go:embed web/index.html
-var webFS embed.FS
+//go:embed ui/index.html
+var uiFS embed.FS
 
 const (
 	maxLogLines        = 500
@@ -263,7 +263,7 @@ func (a *AppState) handleIndex(w http.ResponseWriter, r *http.Request) {
 		http.NotFound(w, r)
 		return
 	}
-	data, err := webFS.ReadFile("web/index.html")
+	data, err := uiFS.ReadFile("ui/index.html")
 	if err != nil {
 		http.Error(w, "Failed to load HTML", http.StatusInternalServerError)
 		return
